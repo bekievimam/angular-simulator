@@ -1,1 +1,85 @@
-<h1 style="display: flex; justify-content: center; font-family: sans-serif;">NGX SIMULATOR</h1>
+<div class="first-screen" id="top">
+  <header class="header">
+    <div class="super-header">
+      <a class="logo-company" href="#top">
+        <img src="images/Vector.svg" width="138" height="29" alt="">
+        <span>{{ companyName }}</span>
+      </a>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        aria-controls="main-navigation"
+        [attr.aria-expanded]="menuOpen"
+        (click)="menuOpen = !menuOpen"
+      >Меню</button>
+
+      <nav
+        class="navigation fs-18"
+        id="main-navigation"
+        aria-label="Главное меню"
+        [class.navigation--open]="menuOpen"
+      >
+        <a href="#top" (click)="menuOpen = false">Главная</a>
+        <span>Про гида</span>
+        <a href="#tour-search" (click)="menuOpen = false">Программа тура</a>
+        <span>Стоимость</span>
+        <span>Блог</span>
+        <span>Контакты</span>
+      </nav>
+
+      <button class="consultation fs-16" type="button" disabled>Консультация</button>
+    </div>
+  </header>
+
+  <main class="hero-content">
+    <h1 class="hero-title">
+      Насладись прогулкой в горах<br class="hero-title__break">
+      с командой единомышленников
+    </h1>
+
+    <div class="tour-search" id="tour-search" role="group" aria-label="Подбор тура">
+      <label class="tour-field">
+        <select name="location" aria-label="Локация для тура" aria-describedby="location-hint">
+          <option value="" selected disabled>Локация для тура</option>
+          @for (location of locations; track location.value) {
+            <option [value]="location.value">{{ location.label }}</option>
+          }
+        </select>
+        <span class="tour-field__hint" id="location-hint">выберите из списка</span>
+      </label>
+
+      <label class="tour-field">
+        <span class="tour-field__date">
+          <input
+            #date
+            type="date"
+            name="date"
+            aria-label="Дата похода"
+            aria-describedby="date-hint"
+            [class.tour-field__date--empty]="!hasTourDate"
+            (input)="hasTourDate = !!date.value"
+          >
+          @if (!hasTourDate) {
+            <span class="tour-field__placeholder" aria-hidden="true">Дата похода</span>
+          }
+        </span>
+        <span class="tour-field__hint" id="date-hint">укажите дату</span>
+      </label>
+
+      <label class="tour-field">
+        <select name="participants" aria-label="Участники" aria-describedby="participants-hint">
+          <option value="" selected disabled>Участники</option>
+          @for (count of participantCounts; track count) {
+            <option [value]="count">
+              {{ count }} {{ count === 1 ? 'участник' : count === 5 ? 'участников' : 'участника' }}
+            </option>
+          }
+        </select>
+        <span class="tour-field__hint" id="participants-hint">выберите из списка</span>
+      </label>
+
+      <button class="tour-search__submit" type="button" disabled>Найти программу</button>
+    </div>
+  </main>
+</div>
