@@ -1,1 +1,39 @@
-/* You can add global styles to this file, and also import other style files */
+@use './assets/fonts';
+
+* {
+    font-family: 'Nunito-Sans';
+}
+
+body {
+    margin: 0;
+}
+.container {
+    width: 1920px;
+}
+
+:root {
+    --white-color: #fff;
+    --primary-color: #18121E;
+    --secondary-color: #F2BE22;
+    --additional-color: #18121E;
+    --content-width: 1180px;
+}
+
+.fs-16 {
+    font-size:16px;
+}
+
+.fs-18 {
+    font-size:18px;
+}
+
+.fs-20 {
+    font-size: 20px;
+}
+
+.fs-32 {
+    font-size:32px;
+}
+.fs-50 {
+    font-size: 50px;
+}
