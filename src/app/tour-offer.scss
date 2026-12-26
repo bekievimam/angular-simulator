@@ -1,0 +1,148 @@
+.tour-offer {
+  margin-block-start: clamp(56px, 8vw, 100px);
+  padding-block: clamp(56px, 7vw, 80px) clamp(64px, 9vw, 100px);
+  background: #f3f5f4;
+  color: var(--primary-color);
+}
+
+.tour-offer__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 580fr) minmax(0, 510fr);
+  align-items: center;
+  gap: clamp(32px, 7vw, 90px);
+  width: min(calc(100% - 48px), var(--content-width));
+  margin-inline: auto;
+}
+
+.tour-offer__label {
+  margin: 0;
+  color: var(--secondary-color);
+  font-size: 24px;
+  line-height: 20px;
+}
+
+.tour-offer__title {
+  margin: 8px 0 0;
+  font-size: clamp(27px, 3vw, 32px);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.tour-offer__intro {
+  margin: 40px 0 0;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.tour-offer__benefits {
+  display: grid;
+  gap: 36px;
+  margin: 40px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tour-offer__benefit {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-radius: 8px;
+}
+
+.tour-offer__icon {
+  flex: none;
+}
+
+.tour-offer__benefit-title,
+.tour-offer__benefit-description {
+  margin: 0;
+}
+
+.tour-offer__benefit-title {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.tour-offer__benefit-description {
+  margin-block-start: 4px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.tour-offer__pricing {
+  min-height: 52px;
+  padding: 16px 36px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--additional-color);
+  color: var(--white-color);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.tour-offer__images {
+  --offer-photo-radius: clamp(24px, 5vw, 50px);
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.tour-offer__photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: var(--offer-photo-radius) 0;
+  object-fit: cover;
+}
+
+.tour-offer__photo:first-child,
+.tour-offer__photo:last-child {
+  border-radius: 0 var(--offer-photo-radius);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tour-offer__benefit:hover {
+    background-color: rgb(26 62 62 / 7%);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .tour-offer__benefit {
+      transition: background-color 180ms ease, transform 180ms ease;
+    }
+
+    .tour-offer__benefit:hover {
+      transform: translateX(4px);
+    }
+  }
+}
+
+@media (max-width: 900px) {
+  .tour-offer__layout {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 580px;
+  }
+
+  .tour-offer__images {
+    width: min(100%, 510px);
+  }
+}
+
+@media (max-width: 600px) {
+  .tour-offer__layout {
+    width: calc(100% - 32px);
+  }
+
+  .tour-offer__intro,
+  .tour-offer__benefits {
+    margin-block-start: 24px;
+  }
+
+  .tour-offer__benefits {
+    gap: 24px;
+    margin-block-end: 24px;
+  }
+}

@@ -1,3 +1,8 @@
+@if (isLoading) {
+  <div class="page-loader" role="status" aria-label="Загрузка страницы">
+    <span class="page-loader__spinner" aria-hidden="true"></span>
+  </div>
+} @else {
 <div class="first-screen" id="top">
   <header class="header">
     <div class="super-header">
@@ -30,7 +35,19 @@
 
       <button class="consultation fs-16" type="button" disabled>Консультация</button>
     </div>
-  </header>
+    <button type="button" (click)="showClock = !showClock">{{ showClock ? 'Показать счетчик' : 'Показать часы'}}</button>
+   @if (showClock){  <div> {{ currentDate | date : 'dd.MM.yyyy HH:mm:ss' }}</div>
+     } @else  { 
+      <div> 
+     
+      <button type="button" (click)="decreaseCount()" [disabled]="clickCount === 0" aria-label="Уменьшить счётчик">−</button>
+      {{ clickCount }}
+      <button type="button" (click)="increaseCount()" aria-label="Увеличить счётчик">+</button>
+    </div>}
+<input [(ngModel)]="liveText" type="text" placeholder="Введите текст">
+<span>{{liveText}}</span>
+  </header> 
+  
 
   <main class="hero-content">
     <h1 class="hero-title">
@@ -40,7 +57,7 @@
 
     <div class="tour-search" id="tour-search" role="group" aria-label="Подбор тура">
       <label class="tour-field">
-        <select name="location" aria-label="Локация для тура" aria-describedby="location-hint">
+        <select name="location" [(ngModel)]="selectedLocation" aria-label="Локация для тура" aria-describedby="location-hint">
           <option value="" selected disabled>Локация для тура</option>
           @for (location of locations; track location.value) {
             <option [value]="location.value">{{ location.label }}</option>
@@ -53,7 +70,7 @@
         <span class="tour-field__date">
           <input
             #date
-            type="date"
+            type="date" [(ngModel)]="selectedDate"  
             name="date"
             aria-label="Дата похода"
             aria-describedby="date-hint"
@@ -68,7 +85,7 @@
       </label>
 
       <label class="tour-field">
-        <select name="participants" aria-label="Участники" aria-describedby="participants-hint">
+        <select name="participants" [(ngModel)]="selectedParticipantCount" aria-label="Участники" aria-describedby="participants-hint">
           <option value="" selected disabled>Участники</option>
           @for (count of participantCounts; track count) {
             <option [value]="count">
@@ -79,7 +96,70 @@
         <span class="tour-field__hint" id="participants-hint">выберите из списка</span>
       </label>
 
-      <button class="tour-search__submit" type="button" disabled>Найти программу</button>
+      <button class="tour-search__submit" type="button" [disabled]="selectedDate === '' ||  selectedLocation === '' || selectedParticipantCount === ''">Найти программу</button>
     </div>
   </main>
 </div>
+
+<section> 
+    <div class="about-tour">
+        <div class="about-tour__images">
+            <img class="about-tour__images--mountain" src="./images/Mountain.jpg" alt="Горы">
+            <div class="about-tour__preview">
+                <img class="about-tour__images--forest" src="./images/Forest.png" alt="Лес">
+                <div class="about-tour__play">
+                    <img src="./images/play_button.svg" alt="" width="14" height="16">
+                </div>
+            </div>
+        </div>
+        <div class="about-tour__content">
+            <p  class="about-tour__label">o нашем походе</p>
+            <h2 class="about-tour__title">Исследуйте все горные массивы мира вместе с нами</h2>
+            <p class="about-tour__description">Его корни уходят в один фрагмент классической латыни 45 года н.э., то есть более двух тысячелетий назад. Ричард МакКлинток, профессор латыни из колледжа Hampden-Sydney, штат Вирджиния, взял одно из самых странных слов в Lorem Ipsum, "consectetur"и занялся его поисками в классической латинской литературе.</p>
+            <button type="button" class="tour-program">Программа тура</button>
+        </div>
+
+
+    </div>
+</section>
+
+<section class="tour-offer" aria-labelledby="tour-offer-title">
+  <div class="tour-offer__layout">
+    <div class="tour-offer__content">
+      <p class="tour-offer__label">наше предложение</p>
+      <h2 id="tour-offer-title" class="tour-offer__title">Лучшие программы для тебя</h2>
+      <p class="tour-offer__intro">
+        Его корни уходят в один фрагмент классической латыни 45 года н.э., то есть более двух
+        тысячелетий назад. Ричард МакКлинток, профессор латыни из колледжа.
+      </p>
+
+      <ul class="tour-offer__benefits">
+        @for (benefit of offerBenefits; track benefit.id) {
+          <li class="tour-offer__benefit">
+            <img class="tour-offer__icon" [src]="benefit.icon" alt="" width="50" height="50">
+            <div>
+              <h3 class="tour-offer__benefit-title">{{ benefit.title }}</h3>
+              <p class="tour-offer__benefit-description">{{ offerBenefitDescription }}</p>
+            </div>
+          </li>
+        }
+      </ul>
+
+      <button class="tour-offer__pricing" type="button" disabled>Стоимость программ</button>
+    </div>
+
+    <div class="tour-offer__images">
+      @for (photo of offerPhotos; track photo.src) {
+        <img
+          class="tour-offer__photo"
+          [src]="photo.src"
+          [alt]="photo.alt"
+          width="250"
+          height="250"
+          loading="lazy"
+        >
+      }
+    </div>
+  </div>
+</section>
+}
